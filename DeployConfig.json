@@ -10,20 +10,25 @@
       },
       {
         "name": "memory",
-        "value": "512",
+        "value": "1024",
         "description": "Memory hard limit for the mod-inn-reach container in MiB"
       },
       {
         "name": "memoryReservation",
-        "value": "460",
+        "value": "896",
         "description": "Memory reservation (soft limit) for the mod-inn-reach container in MiB"
       }
     ],
     "java": [
       {
         "name": "xmx",
-        "value": "435m",
+        "value": "768m",
         "description": "Maximum Java heap size"
+      },
+      {
+        "name": "MaxMetaspaceSize",
+        "value": "120m",
+        "description": "Maximum Java metaspace size"
       }
     ],
     "deployment": {
