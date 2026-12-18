@@ -1,0 +1,351 @@
+{
+  "_disclaimer": "Default values are calibrated against the bugfest reference baseline. See ADR-0013 (Module configuration management) for the governance model behind this file.",
+  "description": "mod-inn-reach configuration template",
+  "moduleDefaults": {
+    "resources": [
+      {
+        "name": "cpu",
+        "value": "128",
+        "description": "CPU request/limit for the mod-inn-reach container"
+      },
+      {
+        "name": "memory",
+        "value": "1024",
+        "description": "Memory hard limit for the mod-inn-reach container in MiB"
+      },
+      {
+        "name": "memoryReservation",
+        "value": "896",
+        "description": "Memory reservation (soft limit) for the mod-inn-reach container in MiB"
+      }
+    ],
+    "java": [
+      {
+        "name": "xmx",
+        "value": "768m",
+        "description": "Maximum Java heap size"
+      },
+      {
+        "name": "MaxMetaspaceSize",
+        "value": "120m",
+        "description": "Maximum Java metaspace size"
+      }
+    ],
+    "deployment": {
+      "isHaSupported": true,
+      "replicasRecommendedCount": 2,
+      "description": "mod-inn-reach supports horizontal scaling; Kafka consumer groups coordinate shared event processing."
+    },
+    "kong": {
+      "timeouts": {
+        "connect": "60s",
+        "send": "60s",
+        "read": "60s"
+      },
+      "description": "Default Kong proxy timeouts are sufficient for mod-inn-reach API requests."
+    },
+    "EnvVars": [
+      {
+        "name": "JAVA_OPTIONS",
+        "value": "-XX:MaxRAMPercentage=85.0",
+        "description": "Additional JVM options applied to the mod-inn-reach process.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "DB_HOST",
+        "value": null,
+        "description": "PostgreSQL host name.",
+        "type": "DB",
+        "essential": true
+      },
+      {
+        "name": "DB_PORT",
+        "value": "5432",
+        "description": "PostgreSQL port.",
+        "type": "DB",
+        "essential": true
+      },
+      {
+        "name": "DB_USERNAME",
+        "value": null,
+        "description": "PostgreSQL user name.",
+        "type": "DB",
+        "essential": true
+      },
+      {
+        "name": "DB_PASSWORD",
+        "value": null,
+        "description": "PostgreSQL password.",
+        "type": "DB",
+        "essential": true
+      },
+      {
+        "name": "DB_DATABASE",
+        "value": null,
+        "description": "PostgreSQL database name.",
+        "type": "DB",
+        "essential": true
+      },
+      {
+        "name": "DB_QUERYTIMEOUT",
+        "value": "60000",
+        "description": "Database query timeout in milliseconds.",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_CHARSET",
+        "value": "UTF-8",
+        "description": "Database charset.",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "DB_MAXPOOLSIZE",
+        "value": "5",
+        "description": "Maximum size of the database connection pool.",
+        "type": "DB",
+        "essential": false
+      },
+      {
+        "name": "OKAPI_URL",
+        "value": null,
+        "description": "Okapi/gateway base URL used for system user login and outbound calls.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "ENV",
+        "value": "folio",
+        "description": "Logical deployment name used as the prefix in Kafka topic names and consumer groups.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "SYSTEM_USER_ENABLED",
+        "value": true,
+        "description": "Defines whether the module system user is created and used.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "SYSTEM_USER_NAME",
+        "value": "mod-innreach",
+        "description": "User name of the module system user.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "SYSTEM_USER_PASSWORD",
+        "value": null,
+        "description": "Password of the module system user.",
+        "type": "CONFIG",
+        "essential": true
+      },
+      {
+        "name": "KAFKA_HOST",
+        "value": null,
+        "description": "Kafka broker host.",
+        "type": "KAFKA",
+        "essential": true
+      },
+      {
+        "name": "KAFKA_PORT",
+        "value": "9092",
+        "description": "Kafka broker port.",
+        "type": "KAFKA",
+        "essential": true
+      },
+      {
+        "name": "KAFKA_SECURITY_PROTOCOL",
+        "value": "PLAINTEXT",
+        "description": "Kafka security protocol (PLAINTEXT, SSL, ...).",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "KAFKA_SSL_KEYSTORE_LOCATION",
+        "value": "",
+        "description": "Location of the Kafka SSL key store.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "KAFKA_SSL_KEYSTORE_PASSWORD",
+        "value": "",
+        "description": "Password of the Kafka SSL key store.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "KAFKA_SSL_TRUSTSTORE_LOCATION",
+        "value": "",
+        "description": "Location of the Kafka SSL trust store.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "KAFKA_SSL_TRUSTSTORE_PASSWORD",
+        "value": "",
+        "description": "Password of the Kafka SSL trust store.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "KAFKA_EVENTS_CONCURRENCY",
+        "value": "2",
+        "description": "Concurrency of the module's Kafka event listeners.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "DEFAULT_INTERVAL",
+        "value": "95000",
+        "description": "Back-off interval in milliseconds between Kafka listener retries.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "MAX_FAILURE",
+        "value": "360",
+        "description": "Maximum number of Kafka listener retry attempts.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "DEFAULT_OFFSET",
+        "value": "latest",
+        "description": "Default Kafka consumer offset reset behaviour.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "DEFAULT_CONCURRENCY",
+        "value": "2",
+        "description": "Default concurrency of Kafka consumers.",
+        "type": "KAFKA",
+        "essential": false
+      },
+      {
+        "name": "INNREACH_TENANTS",
+        "value": null,
+        "description": "Pipe-delimited list of tenants for which Kafka events are processed.",
+        "type": "FUNCTIONAL",
+        "essential": true
+      },
+      {
+        "name": "LOG_HTTP",
+        "value": true,
+        "description": "Enables logging of all HTTP requests.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "SCHEDULER_POOL_SIZE",
+        "value": "100",
+        "description": "Thread pool size of the async scheduler executor.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "CONTRIBUTION_POOL_SIZE",
+        "value": "50",
+        "description": "Thread pool size of the initial and ongoing contribution schedulers.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "CONTRIBUTION_SCHEDULER_DELAY",
+        "value": "10000",
+        "description": "Interval in milliseconds between ongoing contribution scheduler runs.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "INITIAL_CONTRIBUTION_SCHEDULER_DELAY",
+        "value": "10000",
+        "description": "Interval in milliseconds between initial contribution scheduler runs.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "CONTRIBUTION_RETRIES",
+        "value": "3600",
+        "description": "Maximum contribution retry attempts (0 means indefinite).",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "CONTRIBUTION_FETCH_LIMIT",
+        "value": "50",
+        "description": "Number of records fetched per contribution scheduler run.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "CONTRIBUTION_MIN_BATCH_THRESHOLD",
+        "value": "5",
+        "description": "Minimum available slots required before claiming a new contribution batch.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "CONTRIBUTION_ITEM_PAUSE",
+        "value": "0.5",
+        "description": "Delay in hours between instance contribution and item initial contribution.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "DEFAULT_CHECKOUT_TIME_DURATION",
+        "value": "1",
+        "description": "Default checkout time duration.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "INN_REACH_HTTP_CLIENT_CONNECTION_TIMEOUT",
+        "value": "120000",
+        "description": "INN-Reach HTTP client connection timeout in milliseconds.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "INN_REACH_HTTP_CLIENT_READ_TIMEOUT",
+        "value": "60000",
+        "description": "INN-Reach HTTP client read timeout in milliseconds.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "INN_REACH_REQUEST_IDS_SPLIT_SIZE",
+        "value": "50",
+        "description": "Batch size used when splitting request ID lookups.",
+        "type": "CONFIG",
+        "essential": false
+      },
+      {
+        "name": "OUTBOX_CLEANUP_ENABLED",
+        "value": true,
+        "description": "Enables scheduled cleanup of terminal-state contribution outbox records.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "OUTBOX_CLEANUP_RETENTION_DAYS",
+        "value": "7",
+        "description": "Days to retain terminal-state outbox records.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      },
+      {
+        "name": "OUTBOX_CLEANUP_BATCH_SIZE",
+        "value": "5000",
+        "description": "Maximum number of outbox records deleted per cleanup run.",
+        "type": "FUNCTIONAL",
+        "essential": false
+      }
+    ]
+  }
+}
